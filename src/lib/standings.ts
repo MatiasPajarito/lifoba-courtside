@@ -39,6 +39,7 @@ export function computeStandings(teams: Team[], matches: Match[]): StandingRow[]
   for (const m of matches) {
     // Solo contamos los partidos finalizados de la fase regular
     if (m.status !== "finished" || m.phase !== "regular") continue;
+    if (!m.home_team_id || !m.away_team_id) continue;
     const home = rows.get(m.home_team_id);
     const away = rows.get(m.away_team_id);
     if (!home || !away) continue;

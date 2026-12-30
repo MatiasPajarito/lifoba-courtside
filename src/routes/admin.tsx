@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Check, LogOut, Plus, Save, Trash2, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, Check, LogOut, Plus, Save, Trash2, Users } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import {
@@ -53,7 +53,18 @@ function Admin() {
   }
 
   return (
-    <AppShell>
+    <AppShell
+      headerBadge={
+        <Link
+          to="/admin/historico"
+          className="group/hist press-scale inline-flex min-h-9 items-center gap-1.5 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5 text-xs font-black uppercase tracking-wider text-primary shadow-sm transition-[background-color,color,transform,box-shadow] duration-[var(--duration-quick)] ease-[var(--ease-smooth-out)] hover:bg-primary hover:text-primary-foreground"
+        >
+          <BarChart3 className="h-3.5 w-3.5 shrink-0" />
+          <span>Histórico</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover/hist:translate-x-0.5 group-hover/hist:-translate-y-0.5" />
+        </Link>
+      }
+    >
       <Tabs defaultValue="digitalizar">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -62,7 +73,7 @@ function Admin() {
               Administrando rama: <strong className="text-primary">{CATEGORY_LABELS[selectedCategory]}</strong>
             </p>
           </div>
-          <TabsList>
+          <TabsList className="flex h-auto flex-wrap gap-1">
             <TabsTrigger value="digitalizar">Digitalizar</TabsTrigger>
             <TabsTrigger value="programar">Programar</TabsTrigger>
             <TabsTrigger value="equipos">Clubes</TabsTrigger>

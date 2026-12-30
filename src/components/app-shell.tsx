@@ -14,7 +14,13 @@ const NAV = [
   { to: "/reglamento", label: "Reglas", icon: ClipboardList },
 ] as const;
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({
+  children,
+  headerBadge,
+}: {
+  children: ReactNode;
+  headerBadge?: ReactNode;
+}) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { selectedCategory, setSelectedCategory } = useStore();
 
@@ -62,14 +68,18 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </Link>
 
-          <div className="shadow-border ml-auto hidden shrink-0 items-center gap-2 rounded-full bg-background/55 px-3.5 py-1.5 lg:flex">
-            <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-              Sponsor oficial
-            </span>
-            <span className="text-[11px] font-black uppercase tracking-wider text-primary">
-              Clínica Dental Obident
-            </span>
-          </div>
+          {headerBadge ? (
+            <div className="ml-auto flex shrink-0 items-center">{headerBadge}</div>
+          ) : (
+            <div className="shadow-border ml-auto hidden shrink-0 items-center gap-2 rounded-full bg-background/55 px-3.5 py-1.5 lg:flex">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
+                Sponsor oficial
+              </span>
+              <span className="text-[11px] font-black uppercase tracking-wider text-primary">
+                Clínica Dental Obident
+              </span>
+            </div>
+          )}
 
           <div className="ml-auto lg:ml-3">
             <ThemeToggle />

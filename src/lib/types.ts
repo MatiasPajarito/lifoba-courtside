@@ -65,6 +65,7 @@ export interface MatchScore {
 
 export interface Match {
   id: string;
+  tournament_id?: string | null;
   matchday: number;
   phase: Phase;
   datetime: string;
@@ -92,4 +93,44 @@ export interface StandingRow {
   pf: number; // Puntos a favor
   pc: number; // Puntos en contra
   dif: number; // Diferencia de puntos (pf - pc)
+}
+
+export interface Tournament {
+  id: string;
+  name: string;
+  slug?: string | null;
+  season?: string | null;
+  status?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
+  summary?: string | null;
+  achievements?: string | null;
+  improvement_areas?: string | null;
+  created_at?: string | null;
+}
+
+export interface TournamentVenue {
+  id: string;
+  tournament_id: string;
+  venue_id: string;
+  matches_hosted?: number | null;
+  rating?: number | null;
+  notes?: string | null;
+  improvements_needed?: string | null;
+  created_at?: string | null;
+  venues?: Venue | null;
+}
+
+export type SponsorRenewalStatus = "Confirmado" | "Pendiente" | "No renovado";
+
+export interface TournamentSponsor {
+  id: string;
+  tournament_id: string;
+  sponsor_id: string;
+  tier?: string | null;
+  contribution_notes?: string | null;
+  status?: string | null;
+  evaluation_notes?: string | null;
+  created_at?: string | null;
+  sponsors?: Sponsor | null;
 }

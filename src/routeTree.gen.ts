@@ -16,6 +16,7 @@ import { Route as EquiposRouteImport } from './routes/equipos'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PosicionesRouteImport } from './routes/posiciones'
 import { Route as ReglamentoRouteImport } from './routes/reglamento'
+import { Route as AdminHistoricoRouteImport } from './routes/admin_.historico'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const ReglamentoRoute = ReglamentoRouteImport.update({
   path: '/reglamento',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminHistoricoRoute = AdminHistoricoRouteImport.update({
+  id: '/admin_/historico',
+  path: '/admin/historico',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/posiciones': typeof PosicionesRoute
   '/reglamento': typeof ReglamentoRoute
+  '/admin/historico': typeof AdminHistoricoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/posiciones': typeof PosicionesRoute
   '/reglamento': typeof ReglamentoRoute
+  '/admin/historico': typeof AdminHistoricoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/posiciones': typeof PosicionesRoute
   '/reglamento': typeof ReglamentoRoute
+  '/admin_/historico': typeof AdminHistoricoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/posiciones'
     | '/reglamento'
+    | '/admin/historico'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/posiciones'
     | '/reglamento'
+    | '/admin/historico'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/posiciones'
     | '/reglamento'
+    | '/admin_/historico'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PosicionesRoute: typeof PosicionesRoute
   ReglamentoRoute: typeof ReglamentoRoute
+  AdminHistoricoRoute: typeof AdminHistoricoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReglamentoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin_/historico': {
+      id: '/admin_/historico'
+      path: '/admin/historico'
+      fullPath: '/admin/historico'
+      preLoaderRoute: typeof AdminHistoricoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PosicionesRoute: PosicionesRoute,
   ReglamentoRoute: ReglamentoRoute,
+  AdminHistoricoRoute: AdminHistoricoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -461,6 +461,16 @@
     animation: none !important;
     display: none !important;
   }
+
+  .hist-stage-enter,
+  .hist-kpi-item,
+  .hist-panel-swap,
+  .hist-sponsor-item,
+  .hist-saved-pop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 /* ========================================================
@@ -633,6 +643,76 @@
     transparent 100%
   );
   animation: finals-shimmer-sweep 6.5s var(--ease-in-out) infinite;
+}
+
+/* ========================================================
+   COREOGRAFÍA GPU PARA DASHBOARD HISTÓRICO (/admin/historico)
+   Solo anima transform y opacity (60fps, cero CLS)
+   ======================================================== */
+@keyframes hist-stage-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hist-card-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hist-panel-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hist-saved-pop {
+  from {
+    opacity: 0;
+    transform: scale3d(0.92, 0.92, 1);
+  }
+  to {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.hist-stage-enter {
+  animation: hist-stage-fade 280ms var(--ease-smooth-out) both;
+}
+
+.hist-kpi-item {
+  animation: hist-card-rise 280ms var(--ease-smooth-out)
+    calc(var(--stagger-index, 0) * 50ms) both;
+}
+
+.hist-panel-swap {
+  animation: hist-panel-fade 240ms var(--ease-smooth-out) both;
+}
+
+.hist-sponsor-item {
+  animation: hist-card-rise 280ms var(--ease-smooth-out)
+    calc(40ms + min(var(--stagger-index, 0), 6) * 55ms) both;
+}
+
+.hist-saved-pop {
+  animation: hist-saved-pop 220ms var(--ease-smooth-out) both;
 }
 
 /* ========================================================
